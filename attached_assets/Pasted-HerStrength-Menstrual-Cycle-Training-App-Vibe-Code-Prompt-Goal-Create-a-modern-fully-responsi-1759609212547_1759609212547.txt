@@ -1,0 +1,242 @@
+HerStrength: Menstrual Cycle & Training App (Vibe Code Prompt)
+Goal: Create a modern, fully responsive, single-page web application (HTML/CSS/JS) called "HerStrength" that tracks the user's menstrual cycle and provides phase-specific workout and lifestyle recommendations. The application must feature secure user authentication and persistent data storage using Firestore.
+
+1. Project Overview & Target Audience
+Technology Stack: Single-file HTML/Tailwind CSS/Vanilla JavaScript. Use Firebase/Firestore for all persistent data storage and authentication.
+
+Target Audience: Women aged 18-29 who prioritize a healthy, active lifestyle and want to optimize their workouts based on their natural hormonal fluctuations. The UX must be fast, intuitive, and non-exhausting for quick daily logging.
+
+2. Design and Aesthetics
+Color Palette (Inspired by Figma Prototype):
+
+Primary/Accent (Feminine & Energetic): #FF69B4 (Deep Pink/Hot Pink)
+
+Background (Clean & Calm): #F0F4F8 (Light Gray/Off-White)
+
+Secondary/Highlight (Cooling Contrast): #6495ED (Cornflower Blue/Teal)
+
+Text/Icons (Legible): #1F2937 (Dark Slate Gray)
+
+Neutral (UI Elements): #E5E7EB (Very Light Gray)
+
+Typography: Use the system font stack (e.g., sans-serif) for high readability, but apply an energetic, confident feel. Use a bold, clean font for titles (e.g., Tailwind's font-extrabold) and a standard weight for body text.
+
+UI/UX: Minimalist, mobile-first design. Use rounded corners, soft shadows, and clear, color-coded status indicators. The main screen should be a calendar/status dashboard.
+
+3. Core Technical Requirements & Data Model
+3.1 Authentication and Data Storage
+Authentication: Implement a clear Login and Sign Up flow. Use Firebase Authentication (signInWithCustomToken or signInAnonymously with __initial_auth_token) for secure access. The app must prompt for sign-up/login on first access.
+
+Firestore Data Structure:
+
+User Private Data Path: /artifacts/{appId}/users/{userId}/cycle_data
+
+Store key user data: cycleLength, periodDuration, lastPeriodStart, and logEntries (an array of daily logs).
+
+3.2 Cycle Phase Calculation Logic (MANDATORY)
+The app must dynamically calculate the current cycle phase based on the average Cycle Length and Last Period Start Date.
+
+Phase
+
+Days from Start of Period (Day 1)
+
+Key Hormonal/Physiological State
+
+Menstrual
+
+Day 1 to Day P
+
+Low Progesterone & Estrogen.
+
+Follicular
+
+Day P + 1 to Day CL - 14
+
+Estrogen rises, energy & strength peak.
+
+Ovulatory
+
+Day CL - 14
+
+Peak Estrogen, LH Surge, brief strength dip/peak.
+
+Luteal
+
+Day CL - 13 to Day CL
+
+Progesterone rises, core temp rises, energy dips.
+
+Variables:
+
+P = User's recorded Period Duration (e.g., 5 days).
+
+CL = User's average Cycle Length (e.g., 28 days).
+
+Calculation: The Ovulatory phase is always approximately 14 days before the start of the next period (Day CL+1).
+
+4. On-Boarding Flow and Key Questions
+After Sign Up/Login, the user proceeds to On-Boarding.
+
+Step
+
+Type
+
+Question / Field
+
+Purpose
+
+Data Type
+
+1. Age Check
+
+Single Choice
+
+What is your age? (To align with the target demographic, if necessary)
+
+Contextual guidance.
+
+String (e.g., "18-25", "26-39")
+
+2. Cycle Setup
+
+Date Picker
+
+What was the start date of your last period?
+
+Establishes Day 1 for all calculations.
+
+Date
+
+3. Cycle Setup
+
+Number Input
+
+What is your average cycle length (days)? (e.g., 28, 30, 35)
+
+Defines phase lengths.
+
+Integer
+
+4. Cycle Setup
+
+Number Input
+
+How long does your period usually last (days)? (e.g., 5, 7)
+
+Defines the end of the Menstrual phase.
+
+Integer
+
+5. Goal Setting
+
+Multi-Select
+
+What is your primary goal for using HerStrength? (Select all that apply)
+
+Customizes recommendations.
+
+Array of Strings
+
+
+
+
+
+1. Optimize strength gains
+
+
+
+
+
+
+
+
+
+2. Reduce fatigue/symptoms
+
+
+
+
+
+
+
+
+
+3. Achieve cycle regularity
+
+
+
+
+
+
+
+
+
+4. Just track my cycle
+
+
+
+
+
+5. Daily Logging Flows
+5.1 Symptom Logging Questions (Modal/Sidebar)
+Pain & Discomfort: On a scale of 1 (None) to 5 (Severe), how would you rate your Cramping/Pelvic Pain today?
+
+Energy & Mood: How would you describe your Energy Level today? (Low, Moderate, High, Limitless)
+
+Physical Symptoms: Which of the following are you experiencing? (Multi-select)
+
+Bloating / Fluid Retention
+
+Headache / Migraine
+
+Breast Tenderness
+
+Food Cravings (e.g., for sugar/carbs)
+
+Insomnia / Poor Sleep
+
+5.2 Workout Logging Questions (Modal/Sidebar)
+The workout log is designed to be quick but detailed enough for phase comparison.
+
+Activity Type: What type of workout did you complete? (Single Choice)
+
+Strength Training (Lifting/Heavy Resistance)
+
+High Intensity Interval Training (HIIT/Cardio)
+
+Endurance/Steady State Cardio
+
+Yoga / Pilates / Low Intensity
+
+Rest Day
+
+Body Part: If Strength Training, which primary body part(s) did you focus on? (Multi-select: Legs, Upper Body/Push, Back/Pull, Full Body)
+
+Perceived Effort: On a scale of 1 (Easy) to 10 (Max Effort), what was your Perceived Exertion (RPE)?
+
+Duration: How long was your workout (in minutes)?
+
+6. Phase-Specific Recommendations (Content Requirement)
+The app must display the current phase clearly and provide a concise, compelling recommendation based on the provided sources.
+
+Menstrual Phase (Low Estrogen/Progesterone)
+Summary: Energy is typically lowest, but symptoms can vary.
+
+Recommendation: Focus on recovery and low-impact movement. Gentle exercises like walking, stretching, or light yoga are ideal. Avoid high-volume or heavy weight training unless energy levels feel exceptional. Source Guidance: Moderate, light exercise can help reduce pain and improve mood, but listen to your body.
+
+Follicular Phase (Estrogen Rises, Post-Period)
+Summary: Estrogen increases, leading to higher energy, strength, and pain tolerance.
+
+Recommendation: This is the time to go heavy and hard! Focus on strength training, power lifting, and HIIT. Your body is primed for muscle building and high-intensity work. Source Guidance: Women often experience greater strength gains and better recovery, making it the perfect time to maximize muscle building stimulus.
+
+Ovulatory Phase (Estrogen Peaks)
+Summary: Peak estrogen, brief energy spike, followed by a slight shift. Core strength may be temporarily inhibited due to hormonal ligament laxity.
+
+Recommendation: Maximize your high energy with your heaviest lifts and PR attempts. Be mindful of form, especially with exercises requiring high joint stability (like deep squats/lunges), due to hormonal changes. Source Guidance: Estrogen is at its highest, promoting peak performance, but a slight increase in ligament laxity suggests careful execution of high-stability exercises.
+
+Luteal Phase (Progesterone Rises, Core Temp Rises)
+Summary: Progesterone dominates, increasing resting heart rate and core body temperature, and decreasing energy/endurance.
+
+Recommendation: Shift focus to endurance, moderate steady-state cardio, and maintenance strength. Avoid overheating. Prioritize recovery and reduce intensity and volume as the phase progresses. Source Guidance: Lower intensity exercise is recommended due to reduced performance capacity, increased fatigue, and a rise in core body temperature.
+
+Expected Output: A single, clean, mobile-responsive HTML file containing all necessary CSS (Tailwind via CDN) and JavaScript (including Firebase initialization, Auth, Firestore functions, and the core cycle calculation/UI logic).
