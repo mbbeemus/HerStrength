@@ -1,12 +1,11 @@
 import { useLocation } from "wouter";
-import { Calendar, Dumbbell, Activity, User } from "lucide-react";
+import { Calendar, Dumbbell, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { path: "/", icon: Calendar, label: "Calendar", testId: "nav-calendar" },
-  { path: "/workouts", icon: Dumbbell, label: "Workouts", testId: "nav-workouts" },
-  { path: "/symptoms", icon: Activity, label: "Symptoms", testId: "nav-symptoms" },
   { path: "/profile", icon: User, label: "Profile", testId: "nav-profile" },
+  { path: "/workouts", icon: Dumbbell, label: "Workouts", testId: "nav-workouts" },
 ];
 
 export function BottomNav() {
